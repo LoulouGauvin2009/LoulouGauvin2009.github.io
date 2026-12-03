@@ -709,19 +709,26 @@ header nav a:hover::after{transform:scaleX(1)}
     var buyBtn = document.querySelector("[data-buynow]");
     var addBtn = document.querySelector("[data-add]");
     function getQty(){ var n = parseInt(qtyInput.value, 10); return isNaN(n) ? 1 : n; }
+    function buyNowUrl(id, n){
+      var p = PRODUCTS[id];
+      var pre = isPreorder(id);
+      var fixed = pre ? p.preorderQty : p.purchaseQty;
+      if (n >= 1 && n <= 10 && fixed && fixed[String(n)]) return fixed[String(n)];
+      return pre ? p.preorder : p.purchase;
+    }
     function setQty(n){
       n = Math.max(1, Math.min(maxQty(pid), n));
       qtyInput.value = n;
       if (minusBtn) minusBtn.disabled = n <= 1;
       if (plusBtn) plusBtn.disabled = n >= maxQty(pid);
-      if (buyBtn){ var base = buyBtn.getAttribute("href").split("?")[0]; buyBtn.setAttribute("href", base + "?quantity=" + n); }
+      if (buyBtn){ buyBtn.setAttribute("href", buyNowUrl(pid, n)); }
     }
     if (minusBtn) minusBtn.addEventListener("click", function(){ setQty(getQty() - 1); });
     if (plusBtn) plusBtn.addEventListener("click", function(){ setQty(getQty() + 1); });
     qtyInput.addEventListener("change", function(){ setQty(getQty()); });
     qtyInput.addEventListener("input", function(){
       var n = parseInt(qtyInput.value, 10);
-      if (!isNaN(n) && buyBtn){ var base = buyBtn.getAttribute("href").split("?")[0]; buyBtn.setAttribute("href", base + "?quantity=" + Math.max(1, Math.min(maxQty(pid), n))); }
+      if (!isNaN(n) && buyBtn){ buyBtn.setAttribute("href", buyNowUrl(pid, Math.max(1, Math.min(maxQty(pid), n)))); }
     });
     if (addBtn) addBtn.addEventListener("click", function(){ addToCart(pid, getQty()); openCart(); });
     setQty(1);
