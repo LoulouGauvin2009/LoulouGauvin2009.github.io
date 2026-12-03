@@ -374,8 +374,13 @@ header nav a:hover::after{transform:scaleX(1)}
 .product-photos{display:flex;align-items:center;justify-content:center;gap:12px;border-radius:1.5rem;padding:28px;perspective:900px}
 .product-photos img{height:400px;width:auto;max-width:100%}
 @media (min-width:768px){.product-photos img{height:480px}}
-.bottle-3d{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
+.bottle-3d{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
 .bottle-3d img{display:block;filter:drop-shadow(0 18px 22px rgba(15,58,92,.28))}
+.bottle-3d img{position:relative;z-index:1}
+.bottle-layer{position:absolute;inset:0;z-index:0;-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.bottle-shine{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:linear-gradient(90deg,transparent 0%,transparent 36%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.28) 54%,transparent 64%,transparent 100%);mix-blend-mode:screen;transform:translateZ(2px) translateX(calc(var(--shine-x,0)*28px)) translateY(calc(var(--shine-y,0)*12px))}
+@media (prefers-reduced-motion:reduce){.bottle-shine{display:none}}
+
 @media (prefers-reduced-motion:reduce){.bottle-3d{transition:none}}
 
 .product-eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground)}
@@ -440,7 +445,22 @@ header nav a:hover::after{transform:scaleX(1)}
 <section class="mx-auto max-w-6xl px-6 py-10 md:py-16">
   <a href="boutique.html" class="back-link">← Retour à la boutique</a>
   <div class="product-grid">
-    <div class="product-photos"><div class="bottle-3d"><img src="detergent-bubule.png" alt="Bouteille de détergent Bubule"></div></div>
+    <div class="product-photos"><div class="bottle-3d">
+        <div class="bottle-layer" style="transform:translateZ(-2px);background:#f2f8fc;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-4px);background:#e5eef5;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-6px);background:#d7e5ee;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-8px);background:#cadbe7;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-10px);background:#bdd2e0;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-12px);background:#afc8d9;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-14px);background:#a2bfd3;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-16px);background:#94b5cc;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-18px);background:#87acc5;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-20px);background:#7aa2be;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-22px);background:#6c99b7;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-24px);background:#5f8fb0;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <img src="detergent-bubule.png" alt="Bouteille de détergent Bubule">
+        <div class="bottle-shine" style="-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+      </div></div>
     <div>
       <p class="product-eyebrow">Boutique · Promo Verbe Divin</p>
       <h1 class="product-title">Le détergent</h1>
@@ -751,9 +771,13 @@ header nav a:hover::after{transform:scaleX(1)}
       dx = Math.max(-1, Math.min(1, dx));
       dy = Math.max(-1, Math.min(1, dy));
       el.style.transform = 'rotateX(' + (-dy*maxTilt).toFixed(2) + 'deg) rotateY(' + (dx*maxTilt).toFixed(2) + 'deg)';
+      el.style.setProperty('--shine-x', dx.toFixed(2));
+      el.style.setProperty('--shine-y', dy.toFixed(2));
     });
     zone.addEventListener('mouseleave', function(){
       el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      el.style.setProperty('--shine-x', '0');
+      el.style.setProperty('--shine-y', '0');
     });
   });
 })();
