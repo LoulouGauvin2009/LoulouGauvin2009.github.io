@@ -371,9 +371,13 @@ header nav a:hover::after{transform:scaleX(1)}
 .back-link:hover{text-decoration:underline}
 .product-grid{display:grid;gap:32px}
 @media (min-width:768px){.product-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
-.product-photos{display:flex;align-items:center;justify-content:center;gap:12px;background:#e3f4fd;border-radius:1.5rem;padding:28px}
-.product-photos img{height:280px;width:auto;max-width:100%;border-radius:12px}
-@media (min-width:768px){.product-photos img{height:340px}}
+.product-photos{display:flex;align-items:center;justify-content:center;gap:12px;border-radius:1.5rem;padding:28px;perspective:900px}
+.product-photos img{height:400px;width:auto;max-width:100%}
+@media (min-width:768px){.product-photos img{height:480px}}
+.bottle-3d{transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
+.bottle-3d img{display:block;filter:drop-shadow(0 18px 22px rgba(15,58,92,.28))}
+@media (prefers-reduced-motion:reduce){.bottle-3d{transition:none}}
+
 .product-eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground)}
 .product-title{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;font-size:2.25rem;line-height:1.1;font-weight:700;color:var(--primary);margin:6px 0 12px}
 .product-price{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;font-size:2rem;font-weight:700;color:var(--primary)}
@@ -436,7 +440,7 @@ header nav a:hover::after{transform:scaleX(1)}
 <section class="mx-auto max-w-6xl px-6 py-10 md:py-16">
   <a href="boutique.html" class="back-link">← Retour à la boutique</a>
   <div class="product-grid">
-    <div class="product-photos"><img src="detergent-bubule.jpg" alt="Bouteille de détergent Bubule"></div>
+    <div class="product-photos"><div class="bottle-3d"><img src="detergent-bubule.png" alt="Bouteille de détergent Bubule"></div></div>
     <div>
       <p class="product-eyebrow">Boutique · Promo Verbe Divin</p>
       <h1 class="product-title">Le détergent</h1>
@@ -595,10 +599,10 @@ header nav a:hover::after{transform:scaleX(1)}
 /* ---------- Panier Bubule ---------- */
 (function(){
   var PRODUCTS = {
-    detergent: {id:"detergent", name:"Le détergent", price:7, img:"detergent-bubule.jpg", purchase:"https://buy.stripe.com/7sY5kw7qS2QpgoP1fN67S00", preorder:"https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05",
+    detergent: {id:"detergent", name:"Le détergent", price:7, img:"detergent-bubule.png", purchase:"https://buy.stripe.com/7sY5kw7qS2QpgoP1fN67S00", preorder:"https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05",
       purchaseQty:{"1":"https://buy.stripe.com/dRmbIUh1s9eNc8z9Mj67S0c","2":"https://buy.stripe.com/00w7sEbH89eNegH1fN67S0d","3":"https://buy.stripe.com/6oUeV69z01Ml7SjaQn67S0e","4":"https://buy.stripe.com/00w00c9z04Yx2xZaQn67S0f","5":"https://buy.stripe.com/3cIcMY12ucqZa0r3nV67S0g","6":"https://buy.stripe.com/9B64gs4eG0IhgoPbUr67S0w","7":"https://buy.stripe.com/cNieV6aD4cqZ1tVcYv67S0x","8":"https://buy.stripe.com/6oU14g26ydv38Wn5w367S0y","9":"https://buy.stripe.com/cNifZa12u0Ih3C3f6D67S0z","10":"https://buy.stripe.com/6oU9AM6mO2Qp0pRaQn67S0A"},
       preorderQty:{"1":"https://buy.stripe.com/00w7sE12uez77Sj6A767S0m","2":"https://buy.stripe.com/aFa3co7qS3Ut8Wn7Eb67S0n","3":"https://buy.stripe.com/9B67sEfXo2Qp5Kb9Mj67S0o","4":"https://buy.stripe.com/4gMeV65iKbmV7Sj9Mj67S0p","5":"https://buy.stripe.com/fZu6oAcLc4Yx5Kb5w367S0q","6":"https://buy.stripe.com/bJe9AM8uWfDb0pR6A767S0G","7":"https://buy.stripe.com/14AfZa4eGbmV7Sj7Eb67S0H","8":"https://buy.stripe.com/3cI00c3aCaiRgoPaQn67S0I","9":"https://buy.stripe.com/14AaEQbH84Yx3C32jR67S0J","10":"https://buy.stripe.com/4gM5kw4eGdv3fkL0bJ67S0K"}},
-    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"assouplisseur-bubule.jpg", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07",
+    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"assouplisseur-bubule.png", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07",
       purchaseQty:{"1":"https://buy.stripe.com/9B600c7qS1MlegH1fN67S0h","2":"https://buy.stripe.com/aFafZa3aC8aJ2xZ5w367S0i","3":"https://buy.stripe.com/cNi4gs26ydv37SjgaH67S0j","4":"https://buy.stripe.com/00w3co26ybmV3C30bJ67S0k","5":"https://buy.stripe.com/7sY00c3aCaiRa0r7Eb67S0l","6":"https://buy.stripe.com/14A9AM8uW9eNdcD5w367S0B","7":"https://buy.stripe.com/7sYaEQ8uWfDbc8zbUr67S0C","8":"https://buy.stripe.com/7sYdR26mO2Qpc8z3nV67S0D","9":"https://buy.stripe.com/bJe5kw3aC3Ut2xZ8If67S0E","10":"https://buy.stripe.com/4gM9AMbH80IhgoPe2z67S0F"},
       preorderQty:{"1":"https://buy.stripe.com/5kQbIU8uW3Uta0r6A767S0r","2":"https://buy.stripe.com/7sY9AM26y0IhfkL1fN67S0s","3":"https://buy.stripe.com/9B600cfXo9eNa0r9Mj67S0t","4":"https://buy.stripe.com/6oUcMYfXoaiR1tVcYv67S0u","5":"https://buy.stripe.com/dRm28kfXobmVdcDgaH67S0v","6":"https://buy.stripe.com/7sYbIU8uWbmVc8z2jR67S0L","7":"https://buy.stripe.com/4gM14g7qSdv3a0r6A767S0M","8":"https://buy.stripe.com/00w9AM9z03Ut1tV5w367S0N","9":"https://buy.stripe.com/8x25kwh1s2Qp3C39Mj67S0O","10":"https://buy.stripe.com/9B6fZadPg62B4G75w367S0P"}}
   };
@@ -730,6 +734,28 @@ header nav a:hover::after{transform:scaleX(1)}
     setQty(1);
   }
   render();
+})();
+</script>
+<script>
+/* Bouteilles 3D : inclinaison qui suit la souris */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var maxTilt = 10;
+  document.querySelectorAll('.bottle-3d').forEach(function(el){
+    var zone = el.parentElement;
+    if (!zone) return;
+    zone.addEventListener('mousemove', function(e){
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
+      var dy = (e.clientY - (r.top + r.height/2)) / (r.height/2);
+      dx = Math.max(-1, Math.min(1, dx));
+      dy = Math.max(-1, Math.min(1, dy));
+      el.style.transform = 'rotateX(' + (-dy*maxTilt).toFixed(2) + 'deg) rotateY(' + (dx*maxTilt).toFixed(2) + 'deg)';
+    });
+    zone.addEventListener('mouseleave', function(){
+      el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  });
 })();
 </script>
 </body>
