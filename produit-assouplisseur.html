@@ -366,15 +366,13 @@ header nav a:hover::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.cart-overlay,.cart-drawer{transition:none}}
 
 /* ---------- Pages produits ---------- */
-.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;font-size:.9rem;margin-bottom:24px}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;font-size:.9rem;margin-top:24px;margin-bottom:24px}
 .back-link:hover{text-decoration:underline}
 .product-grid{display:grid;gap:32px}
 @media (min-width:768px){.product-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
 .product-photos{display:flex;align-items:center;justify-content:center;gap:12px;background:#e3f4fd;border-radius:1.5rem;padding:28px}
 .product-photos img{height:280px;width:auto;max-width:100%;border-radius:12px}
 @media (min-width:768px){.product-photos img{height:340px}}
-.product-photos.duo img{height:220px}
-@media (min-width:768px){.product-photos.duo img{height:260px}}
 .product-eyebrow{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted-foreground)}
 .product-title{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;font-size:2.25rem;line-height:1.1;font-weight:700;color:var(--primary);margin:6px 0 12px}
 .product-price{font-family:"Baloo 2",ui-sans-serif,system-ui,sans-serif;font-size:2rem;font-weight:700;color:var(--primary)}
@@ -568,7 +566,7 @@ header nav a:hover::after{transform:scaleX(1)}
   });
 })();
 </script>
-<script type="application/json" id="bubule-stock">{"detergent":0,"assouplisseur":0,"duo":0}</script>
+<script type="application/json" id="bubule-stock">{"detergent":0,"assouplisseur":0}</script>
 <div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
 <aside class="cart-drawer" id="cart-drawer" aria-label="Panier" aria-hidden="true">
   <div class="cart-head">
@@ -588,12 +586,11 @@ header nav a:hover::after{transform:scaleX(1)}
 (function(){
   var PRODUCTS = {
     detergent: {id:"detergent", name:"Le détergent", price:7, img:"detergent-bubule.jpg", purchase:"https://buy.stripe.com/7sY5kw7qS2QpgoP1fN67S00", preorder:"https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05"},
-    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"assouplisseur-bubule.jpg", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07"},
-    duo: {id:"duo", name:"Le duo parfait", price:10, img:"detergent-bubule.jpg", purchase:"https://buy.stripe.com/fZu3co4eG8aJc8z2jR67S09", preorder:"https://buy.stripe.com/4gMbIU5iKaiR2xZaQn67S08"}
+    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"assouplisseur-bubule.jpg", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07"}
   };
-  var CART_URL = "https://buy.stripe.com/28EcMYfXo0Ih4G74rZ67S0a";
+  var CART_URL = "https://buy.stripe.com/dRm6oAfXofDba0r7Eb67S0b";
   var KEY = "bubule-cart";
-  var stock = {detergent:0, assouplisseur:0, duo:0};
+  var stock = {detergent:0, assouplisseur:0};
   try { var sEl = document.getElementById("bubule-stock"); if (sEl) stock = JSON.parse(sEl.textContent); } catch(e){}
   function maxQty(id){ return stock[id] > 0 ? stock[id] : 99; }
   function isPreorder(id){ return !(stock[id] > 0); }
