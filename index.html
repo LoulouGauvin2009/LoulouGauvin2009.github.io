@@ -877,7 +877,7 @@ header nav a:hover::after{transform:scaleX(1)}
   var KEY = "bubule-cart";
   var stock = {detergent:0, assouplisseur:0};
   try { var sEl = document.getElementById("bubule-stock"); if (sEl) stock = JSON.parse(sEl.textContent); } catch(e){}
-  function maxQty(id){ return stock[id] > 0 ? stock[id] : 99; }
+  function maxQty(id){ return Math.min(10, stock[id] > 0 ? stock[id] : 10); }
   function isPreorder(id){ return !(stock[id] > 0); }
   function load(){ try { var c = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(c) ? c.filter(function(it){ return PRODUCTS[it.id] && it.qty > 0; }) : []; } catch(e){ return []; } }
   function save(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} }

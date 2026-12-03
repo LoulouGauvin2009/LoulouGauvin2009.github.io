@@ -449,13 +449,12 @@ header nav a:hover::after{transform:scaleX(1)}
         <label class="qty-label" for="qty-input">Quantité</label>
         <div class="qty-select" data-product="detergent">
           <button type="button" data-qty-minus aria-label="Diminuer la quantité">−</button>
-          <input id="qty-input" type="number" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantité">
+          <input id="qty-input" type="number" value="1" min="1" max="10" inputmode="numeric" aria-label="Quantité">
           <button type="button" data-qty-plus aria-label="Augmenter la quantité">+</button>
         </div>
       </div>
       <div class="buy-row">
         <button type="button" class="buy-add" data-add="detergent">Ajouter au panier</button>
-        <a data-buynow="detergent" href="https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05" class="buy-now">Précommander maintenant</a>
       </div>
       <p class="preorder-note" data-preorder-note="detergent">Ce produit est en rupture de stock : votre commande est une précommande.</p>
     </div>
@@ -607,7 +606,7 @@ header nav a:hover::after{transform:scaleX(1)}
   var KEY = "bubule-cart";
   var stock = {detergent:0, assouplisseur:0};
   try { var sEl = document.getElementById("bubule-stock"); if (sEl) stock = JSON.parse(sEl.textContent); } catch(e){}
-  function maxQty(id){ return stock[id] > 0 ? stock[id] : 99; }
+  function maxQty(id){ return Math.min(10, stock[id] > 0 ? stock[id] : 10); }
   function isPreorder(id){ return !(stock[id] > 0); }
   function load(){ try { var c = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(c) ? c.filter(function(it){ return PRODUCTS[it.id] && it.qty > 0; }) : []; } catch(e){ return []; } }
   function save(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} }
@@ -716,30 +715,17 @@ header nav a:hover::after{transform:scaleX(1)}
     var qtyInput = qtyWrap.querySelector("input");
     var minusBtn = qtyWrap.querySelector("[data-qty-minus]");
     var plusBtn = qtyWrap.querySelector("[data-qty-plus]");
-    var buyBtn = document.querySelector("[data-buynow]");
     var addBtn = document.querySelector("[data-add]");
     function getQty(){ var n = parseInt(qtyInput.value, 10); return isNaN(n) ? 1 : n; }
-    function buyNowUrl(id, n){
-      var p = PRODUCTS[id];
-      var pre = isPreorder(id);
-      var fixed = pre ? p.preorderQty : p.purchaseQty;
-      if (n >= 1 && n <= 10 && fixed && fixed[String(n)]) return fixed[String(n)];
-      return pre ? p.preorder : p.purchase;
-    }
     function setQty(n){
       n = Math.max(1, Math.min(maxQty(pid), n));
       qtyInput.value = n;
       if (minusBtn) minusBtn.disabled = n <= 1;
       if (plusBtn) plusBtn.disabled = n >= maxQty(pid);
-      if (buyBtn){ buyBtn.setAttribute("href", buyNowUrl(pid, n)); }
     }
     if (minusBtn) minusBtn.addEventListener("click", function(){ setQty(getQty() - 1); });
     if (plusBtn) plusBtn.addEventListener("click", function(){ setQty(getQty() + 1); });
     qtyInput.addEventListener("change", function(){ setQty(getQty()); });
-    qtyInput.addEventListener("input", function(){
-      var n = parseInt(qtyInput.value, 10);
-      if (!isNaN(n) && buyBtn){ buyBtn.setAttribute("href", buyNowUrl(pid, Math.max(1, Math.min(maxQty(pid), n)))); }
-    });
     if (addBtn) addBtn.addEventListener("click", function(){ addToCart(pid, getQty()); openCart(); });
     setQty(1);
   }
