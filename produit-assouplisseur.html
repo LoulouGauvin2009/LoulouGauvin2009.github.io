@@ -353,6 +353,7 @@ header nav a:hover::after{transform:scaleX(1)}
 .cart-line-total{font-weight:700;color:var(--primary);white-space:nowrap}
 .cart-remove{border:0;background:none;color:var(--muted-foreground);font-size:.8rem;cursor:pointer;text-decoration:underline;padding:0}
 .cart-remove:hover{color:var(--foreground)}
+[hidden]{display:none!important}
 .cart-foot{border-top:1px solid var(--border);padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px}
 .cart-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem}
 .cart-total strong{font-size:1.25rem;color:var(--primary)}
@@ -613,6 +614,7 @@ header nav a:hover::after{transform:scaleX(1)}
     if (c.length === 0){
       bodyEl.innerHTML = '<p class="cart-empty">Votre panier est vide.</p><p class="cart-empty-link"><a href="boutique.html">Voir la boutique &rarr;</a></p>';
       if (footEl) footEl.hidden = true;
+      if (subEl) subEl.textContent = "0 $";
       return;
     }
     if (footEl) footEl.hidden = false;

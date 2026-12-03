@@ -315,7 +315,7 @@ header nav a:hover::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.logo-tilt{transition:none}.logo-tilt::after{display:none}}
 /* ---------- Logo VRAIMENT en 3D : extrusion par couches ---------- */
 .logo-3d{position:relative;transform-style:preserve-3d;animation:logo-sway 8s ease-in-out 1s infinite both}
-.logo-layer{position:absolute;inset:0;z-index:0;-webkit-mask-image:url(logo-bubule.png);mask-image:url(logo-bubule.png);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.logo-layer{position:absolute;inset:0;z-index:0;-webkit-mask-image:url(logo-bulle.png);mask-image:url(logo-bulle.png);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 @media (prefers-reduced-motion:reduce){.logo-3d{animation:none}}
 /* ---------- Bulles 3D autour du logo (parallaxe souris) ---------- */
 .logo-bulle-3d{position:absolute;z-index:2;pointer-events:auto;cursor:pointer;will-change:transform;transition:transform .2s ease-out}
@@ -383,6 +383,7 @@ header nav a:hover::after{transform:scaleX(1)}
 .cart-line-total{font-weight:700;color:var(--primary);white-space:nowrap}
 .cart-remove{border:0;background:none;color:var(--muted-foreground);font-size:.8rem;cursor:pointer;text-decoration:underline;padding:0}
 .cart-remove:hover{color:var(--foreground)}
+[hidden]{display:none!important}
 .cart-foot{border-top:1px solid var(--border);padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px}
 .cart-total{display:flex;justify-content:space-between;align-items:baseline;font-size:1rem}
 .cart-total strong{font-size:1.25rem;color:var(--primary)}
@@ -444,7 +445,7 @@ header nav a:hover::after{transform:scaleX(1)}
         <div class="logo-layer" style="transform:translateZ(-14.4px);background:#09446c" aria-hidden="true"></div>
         <div class="logo-layer" style="transform:translateZ(-16.2px);background:#083c60" aria-hidden="true"></div>
         <div class="logo-layer" style="transform:translateZ(-18.0px);background:#073454" aria-hidden="true"></div>
-        <img src="logo-bubule.png" alt="Logo Bubule" class="logo-bulle block h-auto w-full max-w-3xl">
+        <img src="logo-bulle.png" alt="Logo Bubule" class="logo-bulle block h-auto w-full max-w-3xl">
       </div>
       </div>
       <span class="logo-bulle-3d" data-depth="0.5" style="left:4%;top:6%;width:54px;height:54px;--bdur:7s" aria-hidden="true"><span></span></span>
@@ -893,6 +894,7 @@ header nav a:hover::after{transform:scaleX(1)}
     if (c.length === 0){
       bodyEl.innerHTML = '<p class="cart-empty">Votre panier est vide.</p><p class="cart-empty-link"><a href="boutique.html">Voir la boutique &rarr;</a></p>';
       if (footEl) footEl.hidden = true;
+      if (subEl) subEl.textContent = "0 $";
       return;
     }
     if (footEl) footEl.hidden = false;
