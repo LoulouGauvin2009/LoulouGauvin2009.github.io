@@ -373,6 +373,13 @@ header nav a:hover::after{transform:scaleX(1)}
 @media (min-width:768px){.product-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
 .product-photos{display:flex;align-items:center;justify-content:center;gap:12px;border-radius:1.5rem;padding:28px}
 .product-photos img{display:block;height:400px;width:auto;max-width:100%;filter:drop-shadow(0 8px 12px rgba(15,58,92,.16))}
+.product-photos{perspective:1000px}
+/* ---------- Bouteilles 3D comme le logo : extrusion par couches ---------- */
+.bottle-3d{position:relative;transform-style:preserve-3d;will-change:transform;transition:transform .18s ease-out}
+.bottle-3d img{position:relative;z-index:1}
+.bottle-layer{position:absolute;inset:0;z-index:0;-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+@media (prefers-reduced-motion:reduce){.bottle-3d{transition:none}}
+
 @media (min-width:768px){.product-photos img{height:480px}}
 
 
@@ -438,7 +445,21 @@ header nav a:hover::after{transform:scaleX(1)}
 <section class="mx-auto max-w-6xl px-6 py-10 md:py-16">
   <a href="boutique.html" class="back-link">← Retour à la boutique</a>
   <div class="product-grid">
-    <div class="product-photos"><img src="assouplisseur-bubule.png" alt="Bouteille d'assouplisseur Bubule"></div>
+    <div class="product-photos"><div class="bottle-3d">
+        <div class="bottle-layer" style="transform:translateZ(-2px);background:#e8f3fa;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-4px);background:#d4e7f3;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-6px);background:#c0dbeb;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-8px);background:#accfe4;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-10px);background:#99c3dc;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-12px);background:#85b7d5;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-14px);background:#71abcd;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-16px);background:#5d9fc6;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-18px);background:#4993be;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-20px);background:#3687b7;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-22px);background:#227baf;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateZ(-24px);background:#0e6fa8;-webkit-mask-image:url(assouplisseur-bubule.png);mask-image:url(assouplisseur-bubule.png)" aria-hidden="true"></div>
+        <img src="assouplisseur-bubule.png" alt="Bouteille d'assouplisseur Bubule">
+      </div></div>
     <div>
       <p class="product-eyebrow">Boutique · Promo Verbe Divin</p>
       <h1 class="product-title">L'assouplisseur</h1>
@@ -724,5 +745,27 @@ header nav a:hover::after{transform:scaleX(1)}
   render();
 })();
 </script>
+<script>
+/* ---------- Bouteilles 3D comme le logo : elles pivotent vers la souris ---------- */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var maxTilt=14;
+  document.querySelectorAll('.bottle-3d').forEach(function(el){
+    var zone=el.parentElement;
+    zone.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      var dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+      var dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+      dx=Math.max(-1,Math.min(1,dx));
+      dy=Math.max(-1,Math.min(1,dy));
+      el.style.transform='rotateX('+(-dy*maxTilt).toFixed(2)+'deg) rotateY('+(dx*maxTilt).toFixed(2)+'deg)';
+    });
+    zone.addEventListener('mouseleave',function(){
+      el.style.transform='rotateX(0deg) rotateY(0deg)';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
