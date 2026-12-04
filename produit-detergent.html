@@ -446,18 +446,18 @@ header nav a:hover::after{transform:scaleX(1)}
   <a href="boutique.html" class="back-link">← Retour à la boutique</a>
   <div class="product-grid">
     <div class="product-photos"><div class="bottle-3d">
-        <div class="bottle-layer" style="transform:translateZ(-2px);background:#e8f3fa;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-4px);background:#d4e7f3;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-6px);background:#c0dbeb;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-8px);background:#accfe4;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-10px);background:#99c3dc;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-12px);background:#85b7d5;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-14px);background:#71abcd;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-16px);background:#5d9fc6;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-18px);background:#4993be;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-20px);background:#3687b7;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-22px);background:#227baf;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
-        <div class="bottle-layer" style="transform:translateZ(-24px);background:#0e6fa8;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(0.4px) translateZ(-2px);background:#e8f3fa;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(0.8px) translateZ(-4px);background:#d4e7f3;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(1.2px) translateZ(-6px);background:#c0dbeb;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(1.7px) translateZ(-8px);background:#accfe4;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(2.1px) translateZ(-10px);background:#99c3dc;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(2.5px) translateZ(-12px);background:#85b7d5;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(2.9px) translateZ(-14px);background:#71abcd;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(3.3px) translateZ(-16px);background:#5d9fc6;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(3.8px) translateZ(-18px);background:#4993be;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(4.2px) translateZ(-20px);background:#3687b7;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(4.6px) translateZ(-22px);background:#227baf;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
+        <div class="bottle-layer" style="transform:translateX(5px) translateZ(-24px);background:#0e6fa8;-webkit-mask-image:url(detergent-bubule.png);mask-image:url(detergent-bubule.png)" aria-hidden="true"></div>
         <img src="detergent-bubule.png" alt="Bouteille de détergent Bubule">
       </div></div>
     <div>
@@ -758,7 +758,6 @@ header nav a:hover::after{transform:scaleX(1)}
 <script>
 /* ---------- Bouteilles 3D comme le logo : elles pivotent vers la souris ---------- */
 (function(){
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var maxTilt=14;
   document.querySelectorAll('.bottle-3d').forEach(function(el){
     var zone=el.parentElement;

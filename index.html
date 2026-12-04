@@ -816,7 +816,7 @@ header nav a:hover::after{transform:scaleX(1)}
   var tiltEl=document.querySelector('.logo-tilt');
   var logoHero=document.querySelector('.logo-hero');
   var logoBulles=document.querySelectorAll('.logo-bulle-3d');
-  if(tiltEl && logoHero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(tiltEl && logoHero){
     var maxTilt=14;
     logoHero.addEventListener('mousemove',function(e){
       var r=tiltEl.getBoundingClientRect();
