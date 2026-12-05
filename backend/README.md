@@ -1,7 +1,7 @@
-# Bubule — backend de livraison (moins d'une heure de Granby et Shefford)
+# Bubule — backend de livraison (moins de 45 minutes de Granby et Shefford)
 
 Petite API Node.js + Express. Elle valide que l'adresse de livraison est
-dans la zone de livraison (moins d'une heure de route de Granby et Shefford,
+dans la zone de livraison (moins de 45 minutes de route de Granby et Shefford,
 Québec) et renvoie le lien de paiement Stripe correspondant au panier.
 
 - **Aucune clé secrète Stripe** : le backend ne fait que valider et renvoyer
@@ -36,9 +36,9 @@ Requête :
   ],
   "address": {
     "name": "Marie Tremblay",
-    "street": "123 rue King Ouest",
-    "city": "Sherbrooke",
-    "postalCode": "J1H 1A1"
+    "street": "123 rue Principale",
+    "city": "Granby",
+    "postalCode": "J2G 1A1"
   }
 }
 ```
@@ -63,7 +63,7 @@ Erreurs (HTTP 400) :
 
 | `error` | `message` |
 |---|---|
-| `outside_zone` | Désolé, la livraison est limitée à moins d'une heure de Granby et Shefford pour le moment. |
+| `outside_zone` | Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment. |
 | `invalid_postal_code` | Le code postal est invalide. |
 | `invalid_cart` | Le panier est invalide. / La quantité doit être entre 1 et 10. |
 | `missing_address` | L'adresse de livraison est incomplète. |
@@ -73,16 +73,14 @@ Erreurs (HTTP 400) :
 Le code postal est normalisé (majuscules, espaces retirés), vérifié comme
 code postal canadien (lettre-chiffre-lettre-chiffre-lettre-chiffre), puis ses
 3 premiers caractères (FSA) doivent faire partie de la liste de la zone de
-livraison — moins d'une heure de route de Granby et Shefford — 35 préfixes :
+livraison — moins de 45 minutes de route de Granby et Shefford — 12 préfixes :
 
-J0A, J0B, J0E, J1C, J1E, J1G, J1H, J1J, J1K, J1L, J1M, J1N, J1R, J1S, J1T,
-J1X, J2A, J2B, J2C, J2E, J2G, J2H, J2J, J2K, J2L, J2M, J2N, J2R, J2S, J2T,
-J2W, J2X, J2Y, J3A, J3B
+J0E, J1X, J2G, J2H, J2J, J2K, J2L, J2M, J2N, J2R, J2S, J2T
 
 La zone couvre Granby, Shefford, Bromont, Cowansville, Waterloo, Farnham,
-Saint-Hyacinthe, Drummondville, Magog, Orford, Sutton, Lac-Brome,
-Saint-Jean-sur-Richelieu et Sherbrooke. Tout le reste est rejeté — dont
-Montréal (codes en H), Lac-Mégantic et Coaticook.
+Saint-Hyacinthe, Magog, Orford, Sutton et Lac-Brome. Tout le reste est rejeté
+— dont Montréal (codes en H), Sherbrooke, Drummondville,
+Saint-Jean-sur-Richelieu, Lac-Mégantic et Coaticook.
 
 ## Choix du lien Stripe
 

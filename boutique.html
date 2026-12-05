@@ -453,8 +453,8 @@ header nav a:hover::after{transform:scaleX(1)}
   </section>
   <section class="mx-auto max-w-6xl px-6 pb-20" aria-label="Zone de livraison">
     <div class="flex flex-col gap-4">
-      <h2 class="font-display text-3xl font-semibold text-primary">Livraison à domicile — moins d'une heure de Granby et Shefford.</h2>
-      <p class="leading-relaxed text-muted-foreground">Nous livrons chez vous, à moins d'une heure de Granby et Shefford. Si vous habitez à Montréal ou plus loin, la livraison n'est pas disponible pour le moment.</p>
+      <h2 class="font-display text-3xl font-semibold text-primary">Livraison à domicile — moins de 45 minutes de Granby et Shefford.</h2>
+      <p class="leading-relaxed text-muted-foreground">Nous livrons chez vous, à moins de 45 minutes de Granby et Shefford. Si vous habitez à Montréal ou plus loin, la livraison n'est pas disponible pour le moment.</p>
       <div style="overflow:hidden;border-radius:1.25rem;border:1px solid var(--border)">
         <div id="delivery-map" style="width:100%;height:420px;display:block" role="img" aria-label="Carte de la zone de livraison — Granby, Shefford et environs"></div>
       </div>
@@ -528,7 +528,7 @@ header nav a:hover::after{transform:scaleX(1)}
     <p class="cart-note" id="cart-note" hidden>À l'étape du paiement, vérifiez et ajustez les quantités pour qu'elles correspondent à votre panier.</p>
     <div class="cart-delivery" id="cart-delivery">
       <p class="cart-delivery-title">Adresse de livraison</p>
-      <p class="cart-delivery-zone">Livraison à domicile — Granby, Shefford et environs (moins d'une heure de route).</p>
+      <p class="cart-delivery-zone">Livraison à domicile — Granby, Shefford et environs (moins de 45 minutes de route).</p>
       <div class="cart-field">
         <label for="delivery-name">Nom complet</label>
         <input type="text" id="delivery-name" name="delivery-name" autocomplete="name" required>
@@ -625,7 +625,7 @@ header nav a:hover::after{transform:scaleX(1)}
     save(c); render();
   }
   var BUBULE_BACKEND = "https://bubule-backend.onrender.com";
-  var ZONE_FSA = ["J0A","J0B","J0E","J1C","J1E","J1G","J1H","J1J","J1K","J1L","J1M","J1N","J1R","J1S","J1T","J1X","J2A","J2B","J2C","J2E","J2G","J2H","J2J","J2K","J2L","J2M","J2N","J2R","J2S","J2T","J2W","J2X","J2Y","J3A","J3B"];
+  var ZONE_FSA = ["J0E","J1X","J2G","J2H","J2J","J2K","J2L","J2M","J2N","J2R","J2S","J2T"];
   function normalizePostal(pc){ return String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function postalCheck(pc){
     var norm = normalizePostal(pc);
@@ -651,7 +651,7 @@ header nav a:hover::after{transform:scaleX(1)}
     var pc = postalCheck(postal);
     if (!pc.ok){
       if (pc.error === "invalid") showFormError("Code postal invalide. Exemple : J1H 1A1.");
-      else showFormError("Désolé, la livraison est limitée à moins d'une heure de Granby et Shefford pour le moment.");
+      else showFormError("Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment.");
       return;
     }
     hideFormError();
@@ -745,8 +745,8 @@ header nav a:hover::after{transform:scaleX(1)}
     el.innerHTML = '<p style="padding:24px;text-align:center">La carte n\u2019a pas pu se charger. La livraison est offerte à moins d\u2019une heure de Granby et Shefford.</p>';
     return;
   }
-  var ZONE_LIVRAISON = [[45.28,-73.3],[45.42,-73.28],[45.55,-73.2],[45.65,-73.05],[45.72,-72.95],[45.8,-72.8],[45.88,-72.65],[45.92,-72.48],[45.85,-72.3],[45.75,-72.1],[45.65,-71.95],[45.55,-71.8],[45.48,-71.78],[45.4,-71.82],[45.32,-71.85],[45.25,-71.9],[45.28,-72.05],[45.22,-72.12],[45.15,-72.15],[45.08,-72.3],[45.03,-72.45],[45.02,-72.6],[45.05,-72.75],[45.1,-72.9],[45.15,-73.05],[45.18,-73.18],[45.22,-73.28],[45.28,-73.3]];
-  var map = L.map('delivery-map', {scrollWheelZoom: false}).setView([45.38, -72.65], 9);
+  var ZONE_LIVRAISON = [[45.30,-73.02],[45.42,-73.00],[45.55,-72.98],[45.66,-72.95],[45.70,-72.80],[45.68,-72.60],[45.62,-72.45],[45.55,-72.30],[45.45,-72.20],[45.35,-72.10],[45.28,-72.05],[45.20,-72.08],[45.12,-72.15],[45.05,-72.30],[45.05,-72.50],[45.06,-72.70],[45.10,-72.85],[45.15,-72.95],[45.20,-73.00],[45.30,-73.02]];
+  var map = L.map('delivery-map', {scrollWheelZoom: false}).setView([45.38, -72.65], 10);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -758,7 +758,7 @@ header nav a:hover::after{transform:scaleX(1)}
     fillOpacity: 0.35
   }).addTo(map);
   L.circleMarker([45.40, -72.73], {radius: 6, color: '#0c3a5c', weight: 2, fillColor: '#0e6fa8', fillOpacity: 0.9}).addTo(map).bindPopup('Granby');
-  L.circleMarker([45.404, -71.888], {radius: 6, color: '#0c3a5c', weight: 2, fillColor: '#0e6fa8', fillOpacity: 0.9}).addTo(map).bindPopup('Sherbrooke');
+  L.circleMarker([45.27, -72.15], {radius: 6, color: '#0c3a5c', weight: 2, fillColor: '#0e6fa8', fillOpacity: 0.9}).addTo(map).bindPopup('Magog');
 })();
 </script>
 

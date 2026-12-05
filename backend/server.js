@@ -1,4 +1,4 @@
-// Bubule — backend de livraison (moins d'une heure de Granby et Shefford)
+// Bubule — backend de livraison (moins de 45 minutes de Granby et Shefford)
 //
 // Valide l'adresse de livraison et renvoie le lien de paiement Stripe
 // correspondant au panier. Aucune clé secrète Stripe, aucune base de données.
@@ -88,15 +88,12 @@ const PRODUCTS = {
 const CART_URL = 'https://buy.stripe.com/dRm6oAfXofDba0r7Eb67S0b';
 
 // Codes postaux (FSA = 3 premiers caractères) de la zone de livraison :
-// moins d'une heure de route de Granby et Shefford.
-// 35 préfixes. Tout le reste (dont Montréal, codes en H) est rejeté.
+// moins de 45 minutes de route de Granby et Shefford.
+// 12 préfixes. Tout le reste (dont Montréal, codes en H) est rejeté.
 const ZONE_FSA = new Set([
-  'J0A', 'J0B', 'J0E',
-  'J1C', 'J1E', 'J1G', 'J1H', 'J1J', 'J1K', 'J1L', 'J1M', 'J1N',
-  'J1R', 'J1S', 'J1T', 'J1X',
-  'J2A', 'J2B', 'J2C', 'J2E', 'J2G', 'J2H', 'J2J', 'J2K', 'J2L', 'J2M',
-  'J2N', 'J2R', 'J2S', 'J2T', 'J2W', 'J2X', 'J2Y',
-  'J3A', 'J3B'
+  'J0E', 'J1X',
+  'J2G', 'J2H', 'J2J', 'J2K', 'J2L', 'J2M', 'J2N',
+  'J2R', 'J2S', 'J2T'
 ]);
 
 // ---------------------------------------------------------------------------
@@ -224,7 +221,7 @@ app.post('/api/checkout', (req, res) => {
   const fsa = code.slice(0, 3);
   if (!ZONE_FSA.has(fsa)) {
     logCheckout(fsa, 'rejected', 'outside_zone');
-    return fail(res, 400, 'outside_zone', 'Désolé, la livraison est limitée à moins d\u2019une heure de Granby et Shefford pour le moment.');
+    return fail(res, 400, 'outside_zone', 'Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment.');
   }
 
   // 4. Succès : renvoie le lien Stripe correspondant au panier
