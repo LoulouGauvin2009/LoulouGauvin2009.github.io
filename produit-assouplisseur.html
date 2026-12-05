@@ -362,6 +362,15 @@ header nav a:hover::after{transform:scaleX(1)}
 .cart-checkout:hover{background:rgba(15,58,92,.9)}
 .cart-continue{display:flex;align-items:center;justify-content:center;height:44px;border-radius:9999px;border:1px solid var(--border);background:var(--card);color:var(--foreground);font-weight:500;cursor:pointer}
 .cart-continue:hover{background:var(--muted)}
+.cart-delivery{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border);padding-top:12px}
+.cart-delivery-title{font-weight:700;color:var(--primary);font-size:.95rem;margin:0}
+.cart-delivery-zone{margin:0;font-size:.82rem;line-height:1.5;color:#0f3a5c;background:#eaf6fd;border:1px solid #cfe8f5;border-radius:10px;padding:8px 10px}
+.cart-field{display:flex;flex-direction:column;gap:4px}
+.cart-field label{font-size:.82rem;font-weight:600;color:var(--foreground)}
+.cart-field input{height:40px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font-size:.95rem;font-family:inherit;color:var(--foreground);background:var(--card);width:100%;box-sizing:border-box}
+.cart-field input:focus{outline:2px solid var(--primary);outline-offset:1px}
+.cart-form-error{margin:0;font-size:.85rem;line-height:1.5;color:#9b1c1c;background:#fdecec;border:1px solid #f5c6c6;border-radius:10px;padding:10px 12px}
+.cart-checkout:disabled{opacity:.6;cursor:wait}
 .card-link{display:block}
 .card-link:hover h3{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.cart-overlay,.cart-drawer{transition:none}}
@@ -580,6 +589,27 @@ header nav a:hover::after{transform:scaleX(1)}
   <div class="cart-foot" id="cart-foot" hidden>
     <div class="cart-total"><span>Sous-total</span><strong id="cart-subtotal">0 $</strong></div>
     <p class="cart-note" id="cart-note" hidden>À l'étape du paiement, vérifiez et ajustez les quantités pour qu'elles correspondent à votre panier.</p>
+    <div class="cart-delivery" id="cart-delivery">
+      <p class="cart-delivery-title">Adresse de livraison</p>
+      <p class="cart-delivery-zone">Livraison à domicile en Estrie seulement.</p>
+      <div class="cart-field">
+        <label for="delivery-name">Nom complet</label>
+        <input type="text" id="delivery-name" name="delivery-name" autocomplete="name" required>
+      </div>
+      <div class="cart-field">
+        <label for="delivery-street">Adresse (rue et numéro)</label>
+        <input type="text" id="delivery-street" name="delivery-street" autocomplete="street-address" required>
+      </div>
+      <div class="cart-field">
+        <label for="delivery-city">Ville</label>
+        <input type="text" id="delivery-city" name="delivery-city" autocomplete="address-level2" required>
+      </div>
+      <div class="cart-field">
+        <label for="delivery-postal">Code postal</label>
+        <input type="text" id="delivery-postal" name="delivery-postal" autocomplete="postal-code" placeholder="J1H 1A1" required>
+      </div>
+      <p class="cart-form-error" id="cart-form-error" hidden></p>
+    </div>
     <button type="button" class="cart-checkout" id="cart-checkout">Passer au paiement</button>
     <button type="button" class="cart-continue" id="cart-continue">Continuer vos achats</button>
   </div>
@@ -657,22 +687,59 @@ header nav a:hover::after{transform:scaleX(1)}
     if (found) found.qty = q; else c.push({id:id, qty:q});
     save(c); render();
   }
+  var BUBULE_BACKEND = "https://bubule-backend.onrender.com";
+  var ESTRIE_FSA = ["G0M","G0N","G0Y","G6B","J0A","J0B","J0C","J0E","J0H","J0J","J1A","J1C","J1E","J1G","J1H","J1J","J1K","J1L","J1M","J1N","J1R","J1S","J1T","J1X","J2G","J2H","J2J","J2K","J2L","J2M","J2N"];
+  function normalizePostal(pc){ return String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function postalCheck(pc){
+    var norm = normalizePostal(pc);
+    if (!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(norm)) return {ok:false, error:"invalid"};
+    if (ESTRIE_FSA.indexOf(norm.slice(0,3)) < 0) return {ok:false, error:"outside"};
+    return {ok:true, code:norm};
+  }
+  var errEl = document.getElementById("cart-form-error");
+  function showFormError(msg){ if (errEl){ errEl.textContent = msg; errEl.hidden = false; } }
+  function hideFormError(){ if (errEl) errEl.hidden = true; }
   function checkout(){
     var c = load();
     if (!c.length) return;
-    if (c.length === 1){
-      var it = c[0], p = PRODUCTS[it.id];
-      var fixed = isPreorder(it.id) ? p.preorderQty : p.purchaseQty;
-      var url;
-      if (it.qty >= 1 && it.qty <= 10 && fixed && fixed[String(it.qty)]) {
-        url = fixed[String(it.qty)];
-      } else {
-        url = (isPreorder(it.id) ? p.preorder : p.purchase) + "?quantity=" + it.qty;
-      }
-      window.location.href = url;
-    } else {
-      window.location.href = CART_URL;
+    var nameEl = document.getElementById("delivery-name");
+    var streetEl = document.getElementById("delivery-street");
+    var cityEl = document.getElementById("delivery-city");
+    var postalEl = document.getElementById("delivery-postal");
+    var name = nameEl ? nameEl.value.trim() : "";
+    var street = streetEl ? streetEl.value.trim() : "";
+    var city = cityEl ? cityEl.value.trim() : "";
+    var postal = postalEl ? postalEl.value.trim() : "";
+    if (!name || !street || !city || !postal){ showFormError("Veuillez remplir tous les champs de l'adresse de livraison."); return; }
+    var pc = postalCheck(postal);
+    if (!pc.ok){
+      if (pc.error === "invalid") showFormError("Code postal invalide. Exemple : J1H 1A1.");
+      else showFormError("Désolé, la livraison est limitée à l'Estrie pour le moment.");
+      return;
     }
+    hideFormError();
+    var coBtn = document.getElementById("cart-checkout");
+    if (coBtn){ coBtn.disabled = true; coBtn.textContent = "Vérification de votre adresse… (cela peut prendre une minute)"; }
+    var items = c.map(function(it){ return {id:it.id, qty:it.qty, preorder:isPreorder(it.id)}; });
+    var controller = new AbortController();
+    var timer = setTimeout(function(){ controller.abort(); }, 90000);
+    fetch(BUBULE_BACKEND + "/api/checkout", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({items: items, address: {name:name, street:street, city:city, postalCode: pc.code}}),
+      signal: controller.signal
+    }).then(function(res){
+      return res.json().then(function(data){ return {status: res.status, data: data}; });
+    }).then(function(r){
+      clearTimeout(timer);
+      if (r.status === 200 && r.data && r.data.ok && r.data.url){ window.location.href = r.data.url; return; }
+      showFormError((r.data && r.data.message) ? r.data.message : "La vérification a pris trop de temps. Veuillez réessayer.");
+      if (coBtn){ coBtn.disabled = false; coBtn.textContent = "Passer au paiement"; }
+    }).catch(function(){
+      clearTimeout(timer);
+      showFormError("La vérification a pris trop de temps. Veuillez réessayer.");
+      if (coBtn){ coBtn.disabled = false; coBtn.textContent = "Passer au paiement"; }
+    });
   }
   var btn = document.getElementById("cart-btn");
   if (btn) btn.addEventListener("click", openCart);
