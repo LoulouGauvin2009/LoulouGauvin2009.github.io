@@ -599,7 +599,7 @@ header nav a:hover::after{transform:scaleX(1)}
     <p class="cart-note" id="cart-note" hidden>À l'étape du paiement, vérifiez et ajustez les quantités pour qu'elles correspondent à votre panier.</p>
     <div class="cart-delivery" id="cart-delivery">
       <p class="cart-delivery-title">Adresse de livraison</p>
-      <p class="cart-delivery-zone">Livraison à domicile en Estrie seulement.</p>
+      <p class="cart-delivery-zone">Livraison à domicile — Granby, Shefford et environs (moins d'une heure de route).</p>
       <div class="cart-field">
         <label for="delivery-name">Nom complet</label>
         <input type="text" id="delivery-name" name="delivery-name" autocomplete="name" required>
@@ -696,12 +696,12 @@ header nav a:hover::after{transform:scaleX(1)}
     save(c); render();
   }
   var BUBULE_BACKEND = "https://bubule-backend.onrender.com";
-  var ESTRIE_FSA = ["G0M","G0N","G0Y","G6B","J0A","J0B","J0C","J0E","J0H","J0J","J1A","J1C","J1E","J1G","J1H","J1J","J1K","J1L","J1M","J1N","J1R","J1S","J1T","J1X","J2G","J2H","J2J","J2K","J2L","J2M","J2N"];
+  var ZONE_FSA = ["J0A","J0B","J0E","J1C","J1E","J1G","J1H","J1J","J1K","J1L","J1M","J1N","J1R","J1S","J1T","J1X","J2A","J2B","J2C","J2E","J2G","J2H","J2J","J2K","J2L","J2M","J2N","J2R","J2S","J2T","J2W","J2X","J2Y","J3A","J3B"];
   function normalizePostal(pc){ return String(pc || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
   function postalCheck(pc){
     var norm = normalizePostal(pc);
     if (!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(norm)) return {ok:false, error:"invalid"};
-    if (ESTRIE_FSA.indexOf(norm.slice(0,3)) < 0) return {ok:false, error:"outside"};
+    if (ZONE_FSA.indexOf(norm.slice(0,3)) < 0) return {ok:false, error:"outside"};
     return {ok:true, code:norm};
   }
   var errEl = document.getElementById("cart-form-error");
@@ -722,7 +722,7 @@ header nav a:hover::after{transform:scaleX(1)}
     var pc = postalCheck(postal);
     if (!pc.ok){
       if (pc.error === "invalid") showFormError("Code postal invalide. Exemple : J1H 1A1.");
-      else showFormError("Désolé, la livraison est limitée à l'Estrie pour le moment.");
+      else showFormError("Désolé, la livraison est limitée à moins d'une heure de Granby et Shefford pour le moment.");
       return;
     }
     hideFormError();
