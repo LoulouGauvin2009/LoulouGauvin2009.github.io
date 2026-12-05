@@ -863,7 +863,7 @@ header nav a:hover::after{transform:scaleX(1)}
     <p class="cart-note" id="cart-note" hidden>À l'étape du paiement, vérifiez et ajustez les quantités pour qu'elles correspondent à votre panier.</p>
     <div class="cart-delivery" id="cart-delivery">
       <p class="cart-delivery-title">Adresse de livraison</p>
-      <p class="cart-delivery-zone">Livraison à domicile — Granby, Shefford et environs (moins de 45 minutes de route).</p>
+      <p class="cart-delivery-zone">Livraison à domicile.</p>
       <div class="cart-field">
         <label for="delivery-name">Nom complet</label>
         <input type="text" id="delivery-name" name="delivery-name" autocomplete="name" required>
@@ -986,7 +986,7 @@ header nav a:hover::after{transform:scaleX(1)}
     var pc = postalCheck(postal);
     if (!pc.ok){
       if (pc.error === "invalid") showFormError("Code postal invalide. Exemple : J1H 1A1.");
-      else showFormError("Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment.");
+      else showFormError("Désolé, la livraison n'est pas disponible pour cette adresse pour le moment.");
       return;
     }
     hideFormError();

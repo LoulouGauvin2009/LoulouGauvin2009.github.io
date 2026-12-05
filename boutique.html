@@ -453,8 +453,8 @@ header nav a:hover::after{transform:scaleX(1)}
   </section>
   <section class="mx-auto max-w-6xl px-6 pb-20" aria-label="Zone de livraison">
     <div class="flex flex-col gap-4">
-      <h2 class="font-display text-3xl font-semibold text-primary">Livraison à domicile — moins de 45 minutes de Granby et Shefford.</h2>
-      <p class="leading-relaxed text-muted-foreground">Nous livrons chez vous, à moins de 45 minutes de Granby et Shefford. Si vous habitez à Montréal ou plus loin, la livraison n'est pas disponible pour le moment.</p>
+      <h2 class="font-display text-3xl font-semibold text-primary">Livraison à domicile.</h2>
+      <p class="leading-relaxed text-muted-foreground">Nous livrons chez vous.</p>
       <div style="overflow:hidden;border-radius:1.25rem;border:1px solid var(--border)">
         <div id="delivery-map" style="width:100%;height:420px;display:block" role="img" aria-label="Carte de la zone de livraison — Granby, Shefford et environs"></div>
       </div>
@@ -528,7 +528,7 @@ header nav a:hover::after{transform:scaleX(1)}
     <p class="cart-note" id="cart-note" hidden>À l'étape du paiement, vérifiez et ajustez les quantités pour qu'elles correspondent à votre panier.</p>
     <div class="cart-delivery" id="cart-delivery">
       <p class="cart-delivery-title">Adresse de livraison</p>
-      <p class="cart-delivery-zone">Livraison à domicile — Granby, Shefford et environs (moins de 45 minutes de route).</p>
+      <p class="cart-delivery-zone">Livraison à domicile.</p>
       <div class="cart-field">
         <label for="delivery-name">Nom complet</label>
         <input type="text" id="delivery-name" name="delivery-name" autocomplete="name" required>
@@ -651,7 +651,7 @@ header nav a:hover::after{transform:scaleX(1)}
     var pc = postalCheck(postal);
     if (!pc.ok){
       if (pc.error === "invalid") showFormError("Code postal invalide. Exemple : J1H 1A1.");
-      else showFormError("Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment.");
+      else showFormError("Désolé, la livraison n'est pas disponible pour cette adresse pour le moment.");
       return;
     }
     hideFormError();

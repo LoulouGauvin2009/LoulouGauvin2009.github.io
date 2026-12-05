@@ -1,4 +1,4 @@
-// Bubule — backend de livraison (moins de 45 minutes de Granby et Shefford)
+// Bubule — backend de livraison
 //
 // Valide l'adresse de livraison et renvoie le lien de paiement Stripe
 // correspondant au panier. Aucune clé secrète Stripe, aucune base de données.
@@ -88,7 +88,7 @@ const PRODUCTS = {
 const CART_URL = 'https://buy.stripe.com/dRm6oAfXofDba0r7Eb67S0b';
 
 // Codes postaux (FSA = 3 premiers caractères) de la zone de livraison :
-// moins de 45 minutes de route de Granby et Shefford.
+// Zone de livraison (12 préfixes de codes postaux).
 // 12 préfixes. Tout le reste (dont Montréal, codes en H) est rejeté.
 const ZONE_FSA = new Set([
   'J0E', 'J1X',
@@ -221,7 +221,7 @@ app.post('/api/checkout', (req, res) => {
   const fsa = code.slice(0, 3);
   if (!ZONE_FSA.has(fsa)) {
     logCheckout(fsa, 'rejected', 'outside_zone');
-    return fail(res, 400, 'outside_zone', 'Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment.');
+    return fail(res, 400, 'outside_zone', 'Désolé, la livraison n\u2019est pas disponible pour cette adresse pour le moment.');
   }
 
   // 4. Succès : renvoie le lien Stripe correspondant au panier

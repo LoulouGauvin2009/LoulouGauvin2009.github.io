@@ -63,7 +63,7 @@ Erreurs (HTTP 400) :
 
 | `error` | `message` |
 |---|---|
-| `outside_zone` | Désolé, la livraison est limitée à moins de 45 minutes de Granby et Shefford pour le moment. |
+| `outside_zone` | Désolé, la livraison n'est pas disponible pour cette adresse pour le moment. |
 | `invalid_postal_code` | Le code postal est invalide. |
 | `invalid_cart` | Le panier est invalide. / La quantité doit être entre 1 et 10. |
 | `missing_address` | L'adresse de livraison est incomplète. |
