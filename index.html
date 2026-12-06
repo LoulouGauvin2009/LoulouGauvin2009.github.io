@@ -316,6 +316,9 @@ header nav a:hover::after{transform:scaleX(1)}
 /* ---------- Logo VRAIMENT en 3D : extrusion par couches ---------- */
 .logo-3d{position:relative;transform-style:preserve-3d;animation:logo-sway 8s ease-in-out 1s infinite both}
 .logo-layer{position:absolute;inset:0;z-index:0;-webkit-mask-image:url(/logo-bulle.png);mask-image:url(/logo-bulle.png);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+/* ---------- Chapeau de Noël sur le B du logo ---------- */
+.logo-chapeau{position:absolute;left:1%;top:-28%;width:17%;z-index:2;pointer-events:none;transform:rotate(-6deg);transform-origin:50% 100%;filter:drop-shadow(0 3px 6px rgba(7,52,84,.35))}
+.logo-chapeau svg{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.logo-3d{animation:none}}
 /* ---------- Bulles 3D autour du logo (parallaxe souris) ---------- */
 .logo-bulle-3d{position:absolute;z-index:2;pointer-events:auto;cursor:pointer;will-change:transform;transition:transform .2s ease-out}
@@ -469,6 +472,7 @@ main,footer{position:relative;z-index:2}
         <div class="logo-layer" style="transform:translateZ(-16.2px);background:#083c60" aria-hidden="true"></div>
         <div class="logo-layer" style="transform:translateZ(-18.0px);background:#073454" aria-hidden="true"></div>
         <img src="/logo-bulle.png" alt="Logo Bubule" class="logo-bulle block h-auto w-full max-w-3xl">
+        <span class="logo-chapeau" aria-hidden="true"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M12 74 C20 40, 36 14, 58 10 C74 7, 92 12, 100 24 C104 30, 100 38, 92 37 C84 36, 80 30, 74 34 C66 40, 66 56, 70 74 Z" fill="#c1272d" stroke="#8f1d20" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="7" ry="16" fill="#fff" opacity=".25" transform="rotate(-18 32 38)"/><rect x="6" y="70" width="70" height="18" rx="9" fill="#fff" stroke="#e8e8e8" stroke-width="1"/><circle cx="99" cy="28" r="10" fill="#fff" stroke="#e8e8e8" stroke-width="1"/></svg></span>
       </div>
       </div>
       <span class="logo-bulle-3d" data-depth="0.5" style="left:4%;top:6%;width:54px;height:54px;--bdur:7s" aria-hidden="true"><span></span></span>
