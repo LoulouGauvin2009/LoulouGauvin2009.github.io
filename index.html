@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="./favicon.png?v=2">
-<link rel="apple-touch-icon" href="./favicon.png?v=2">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/favicon.png?v=2">
 <style>
 :root{
   --background:#f7f8fa;
@@ -315,7 +315,7 @@ header nav a:hover::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){.logo-tilt{transition:none}.logo-tilt::after{display:none}}
 /* ---------- Logo VRAIMENT en 3D : extrusion par couches ---------- */
 .logo-3d{position:relative;transform-style:preserve-3d;animation:logo-sway 8s ease-in-out 1s infinite both}
-.logo-layer{position:absolute;inset:0;z-index:0;-webkit-mask-image:url(logo-bulle.png);mask-image:url(logo-bulle.png);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.logo-layer{position:absolute;inset:0;z-index:0;-webkit-mask-image:url(/logo-bulle.png);mask-image:url(/logo-bulle.png);-webkit-mask-mode:alpha;mask-mode:alpha;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 @media (prefers-reduced-motion:reduce){.logo-3d{animation:none}}
 /* ---------- Bulles 3D autour du logo (parallaxe souris) ---------- */
 .logo-bulle-3d{position:absolute;z-index:2;pointer-events:auto;cursor:pointer;will-change:transform;transition:transform .2s ease-out}
@@ -432,13 +432,13 @@ main,footer{position:relative;z-index:2}
       <ul class="flex items-center gap-8 text-sm text-muted-foreground">
         <li><a href="#promise" class="transition-colors hover:text-foreground">Notre promesse</a></li>
         <li><a href="#ingredients" class="transition-colors hover:text-foreground">Ingrédients</a></li>
-        <li><a href="boutique.html" style="background:#0f3a5c;color:#fff;border-radius:9999px;padding:8px 16px;font-weight:600;white-space:nowrap">Boutique</a></li>
+        <li><a href="/boutique/" style="background:#0f3a5c;color:#fff;border-radius:9999px;padding:8px 16px;font-weight:600;white-space:nowrap">Boutique</a></li>
         <li><a href="#faq" class="transition-colors hover:text-foreground">FAQ</a></li>
       </ul>
     </nav>
     <div class="flex shrink-0 items-center gap-2">
       <button type="button" class="cart-btn" id="cart-btn" aria-label="Voir le panier"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-badge" id="cart-badge" hidden>0</span></button>
-      <a href="boutique.html" class="inline-flex items-center justify-center rounded-full bg-primary px-4 h-9 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90">Boutique</a>
+      <a href="/boutique/" class="inline-flex items-center justify-center rounded-full bg-primary px-4 h-9 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90">Boutique</a>
     </div>
   </div>
 </header>
@@ -468,7 +468,7 @@ main,footer{position:relative;z-index:2}
         <div class="logo-layer" style="transform:translateZ(-14.4px);background:#09446c" aria-hidden="true"></div>
         <div class="logo-layer" style="transform:translateZ(-16.2px);background:#083c60" aria-hidden="true"></div>
         <div class="logo-layer" style="transform:translateZ(-18.0px);background:#073454" aria-hidden="true"></div>
-        <img src="logo-bulle.png" alt="Logo Bubule" class="logo-bulle block h-auto w-full max-w-3xl">
+        <img src="/logo-bulle.png" alt="Logo Bubule" class="logo-bulle block h-auto w-full max-w-3xl">
       </div>
       </div>
       <span class="logo-bulle-3d" data-depth="0.5" style="left:4%;top:6%;width:54px;height:54px;--bdur:7s" aria-hidden="true"><span></span></span>
@@ -494,7 +494,7 @@ main,footer{position:relative;z-index:2}
         </div>
       </dl>
       <div class="animate-rise flex flex-wrap items-center justify-center gap-4" style="animation-delay:320ms">
-        <a href="boutique.html" class="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-6 h-12 gap-2 text-base font-medium text-primary-foreground transition-all hover:bg-primary/90">
+        <a href="/boutique/" class="inline-flex shrink-0 items-center justify-center rounded-full bg-primary px-6 h-12 gap-2 text-base font-medium text-primary-foreground transition-all hover:bg-primary/90">
           Magasiner Bubule
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
         </a>
@@ -904,10 +904,10 @@ main,footer{position:relative;z-index:2}
 /* ---------- Panier Bubule ---------- */
 (function(){
   var PRODUCTS = {
-    detergent: {id:"detergent", name:"Le détergent", price:7, img:"detergent-bubule.png", purchase:"https://buy.stripe.com/7sY5kw7qS2QpgoP1fN67S00", preorder:"https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05",
+    detergent: {id:"detergent", name:"Le détergent", price:7, img:"/detergent-bubule.png", purchase:"https://buy.stripe.com/7sY5kw7qS2QpgoP1fN67S00", preorder:"https://buy.stripe.com/8x2bIUdPg3Ut2xZ0bJ67S05",
       purchaseQty:{"1":"https://buy.stripe.com/dRmbIUh1s9eNc8z9Mj67S0c","2":"https://buy.stripe.com/00w7sEbH89eNegH1fN67S0d","3":"https://buy.stripe.com/6oUeV69z01Ml7SjaQn67S0e","4":"https://buy.stripe.com/00w00c9z04Yx2xZaQn67S0f","5":"https://buy.stripe.com/3cIcMY12ucqZa0r3nV67S0g","6":"https://buy.stripe.com/9B64gs4eG0IhgoPbUr67S0w","7":"https://buy.stripe.com/cNieV6aD4cqZ1tVcYv67S0x","8":"https://buy.stripe.com/6oU14g26ydv38Wn5w367S0y","9":"https://buy.stripe.com/cNifZa12u0Ih3C3f6D67S0z","10":"https://buy.stripe.com/6oU9AM6mO2Qp0pRaQn67S0A"},
       preorderQty:{"1":"https://buy.stripe.com/00w7sE12uez77Sj6A767S0m","2":"https://buy.stripe.com/aFa3co7qS3Ut8Wn7Eb67S0n","3":"https://buy.stripe.com/9B67sEfXo2Qp5Kb9Mj67S0o","4":"https://buy.stripe.com/4gMeV65iKbmV7Sj9Mj67S0p","5":"https://buy.stripe.com/fZu6oAcLc4Yx5Kb5w367S0q","6":"https://buy.stripe.com/bJe9AM8uWfDb0pR6A767S0G","7":"https://buy.stripe.com/14AfZa4eGbmV7Sj7Eb67S0H","8":"https://buy.stripe.com/3cI00c3aCaiRgoPaQn67S0I","9":"https://buy.stripe.com/14AaEQbH84Yx3C32jR67S0J","10":"https://buy.stripe.com/4gM5kw4eGdv3fkL0bJ67S0K"}},
-    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"assouplisseur-bubule.png", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07",
+    assouplisseur: {id:"assouplisseur", name:"L'assouplisseur", price:3, img:"/assouplisseur-bubule.png", purchase:"https://buy.stripe.com/14AbIU9z08aJa0r8If67S06", preorder:"https://buy.stripe.com/3cI5kw12ufDbdcD5w367S07",
       purchaseQty:{"1":"https://buy.stripe.com/9B600c7qS1MlegH1fN67S0h","2":"https://buy.stripe.com/aFafZa3aC8aJ2xZ5w367S0i","3":"https://buy.stripe.com/cNi4gs26ydv37SjgaH67S0j","4":"https://buy.stripe.com/00w3co26ybmV3C30bJ67S0k","5":"https://buy.stripe.com/7sY00c3aCaiRa0r7Eb67S0l","6":"https://buy.stripe.com/14A9AM8uW9eNdcD5w367S0B","7":"https://buy.stripe.com/7sYaEQ8uWfDbc8zbUr67S0C","8":"https://buy.stripe.com/7sYdR26mO2Qpc8z3nV67S0D","9":"https://buy.stripe.com/bJe5kw3aC3Ut2xZ8If67S0E","10":"https://buy.stripe.com/4gM9AMbH80IhgoPe2z67S0F"},
       preorderQty:{"1":"https://buy.stripe.com/5kQbIU8uW3Uta0r6A767S0r","2":"https://buy.stripe.com/7sY9AM26y0IhfkL1fN67S0s","3":"https://buy.stripe.com/9B600cfXo9eNa0r9Mj67S0t","4":"https://buy.stripe.com/6oUcMYfXoaiR1tVcYv67S0u","5":"https://buy.stripe.com/dRm28kfXobmVdcDgaH67S0v","6":"https://buy.stripe.com/7sYbIU8uWbmVc8z2jR67S0L","7":"https://buy.stripe.com/4gM14g7qSdv3a0r6A767S0M","8":"https://buy.stripe.com/00w9AM9z03Ut1tV5w367S0N","9":"https://buy.stripe.com/8x25kwh1s2Qp3C39Mj67S0O","10":"https://buy.stripe.com/9B6fZadPg62B4G75w367S0P"}}
   };
@@ -934,7 +934,7 @@ main,footer{position:relative;z-index:2}
     if (badge){ badge.textContent = n; badge.hidden = n === 0; }
     if (!bodyEl) return;
     if (c.length === 0){
-      bodyEl.innerHTML = '<p class="cart-empty">Votre panier est vide.</p><p class="cart-empty-link"><a href="boutique.html">Voir la boutique &rarr;</a></p>';
+      bodyEl.innerHTML = '<p class="cart-empty">Votre panier est vide.</p><p class="cart-empty-link"><a href="/boutique/">Voir la boutique &rarr;</a></p>';
       if (footEl) footEl.hidden = true;
       if (subEl) subEl.textContent = "0 $";
       return;
