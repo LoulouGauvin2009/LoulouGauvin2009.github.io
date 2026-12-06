@@ -281,9 +281,9 @@ header nav a:hover::after{transform:scaleX(1)}
 #top a[href="#formats"]{background:linear-gradient(135deg,#0e5e96,#1283bd);box-shadow:0 12px 24px -10px rgba(21,149,214,.5);transition:transform .2s,box-shadow .2s}
 @keyframes pulsion-cta{0%,100%{box-shadow:0 12px 24px -8px rgba(21,149,214,.6)}50%{box-shadow:0 12px 32px -4px rgba(21,149,214,.85)}}
 #top a[href="#formats"]:hover{transform:translateY(-2px);box-shadow:0 18px 30px -10px rgba(21,149,214,.55)}
-#top a[href="#formats"],#formats article a{position:relative;overflow:hidden}
-#top a[href="#formats"]::after,#formats article a::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-20deg);transition:transform .6s;pointer-events:none}
-#top a[href="#formats"]:hover::after,#formats article a:hover::after{transform:translateX(420%) skewX(-20deg)}
+#top a[href="#formats"]{position:relative;overflow:hidden}
+#top a[href="#formats"]::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-20deg);transition:transform .6s;pointer-events:none}
+#top a[href="#formats"]:hover::after{transform:translateX(420%) skewX(-20deg)}
 #promise article{transition:transform .25s,background-color .25s}
 #promise article:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
 #promise article svg{animation:flotter-icone 6s ease-in-out infinite}
@@ -292,10 +292,16 @@ header nav a:hover::after{transform:scaleX(1)}
 #ingredients li:hover{background:#e3f4fd;transform:translateX(4px)}
 #ingredients .shadow-sm{transition:box-shadow .25s,transform .25s}
 #ingredients .shadow-sm:hover{box-shadow:0 14px 28px -14px rgba(14,74,122,.22);transform:translateY(-3px)}
-#formats article{transition:transform .25s,box-shadow .25s;box-shadow:0 1px 3px rgba(16,32,51,.05),0 10px 24px -14px rgba(16,32,51,.12)}
-#formats article:hover{transform:translateY(-4px);box-shadow:0 20px 36px -18px rgba(14,74,122,.28)}
+#formats article{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;box-shadow:0 1px 3px rgba(16,32,51,.05),0 10px 24px -14px rgba(16,32,51,.12)}
+#formats article::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(14,111,168,.18),transparent);transform:translateX(-180%) skewX(-20deg);transition:transform .7s ease;pointer-events:none;z-index:3}
+#formats article.bg-primary::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent)}
+#formats article:hover{transform:translateY(-6px);box-shadow:0 24px 44px -18px rgba(14,74,122,.35),0 0 0 1px rgba(14,111,168,.3);border-color:#0e6fa8}
+#formats article:hover::after{transform:translateX(450%) skewX(-20deg)}
+#formats article .product-photo img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#formats article:hover .product-photo img{transform:scale(1.07) rotate(-2deg)}
+#formats article:hover .card-link h3{text-decoration:underline}
 #formats article:nth-child(2){background:linear-gradient(135deg,#0e4a7a,#1173b4);box-shadow:0 24px 40px -20px rgba(14,74,122,.35)}
-#formats article:nth-child(2):hover{transform:translateY(-4px)}
+#formats article:nth-child(2):hover{transform:translateY(-6px);box-shadow:0 28px 48px -18px rgba(14,74,122,.4),0 0 0 1px rgba(14,111,168,.3)}
 #formats article:nth-child(1) a:not(.card-link),#formats article:nth-child(3) a:not(.card-link){background:var(--primary);color:#fff;border-color:transparent}
 #formats article:nth-child(1) a:hover,#formats article:nth-child(3) a:hover{filter:brightness(1.15)}
 #faq details{transition:background-color .2s}
@@ -315,7 +321,7 @@ header nav a:hover::after{transform:scaleX(1)}
 /* ---------- Correctif animations : revelations douces, survols vifs ---------- */
 #ingredients li.reveal,#formats article.reveal,#promise article.reveal,#faq details.reveal{transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),background-color .25s,box-shadow .25s}
 #ingredients li.reveal-visible:hover{transition:transform .2s,background-color .2s,opacity .8s}
-#formats article.reveal-visible:hover{transition:transform .25s,box-shadow .25s,opacity .8s}
+#formats article.reveal-visible:hover{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s,opacity .8s}
 #promise article.reveal-visible:hover{transition:transform .25s,background-color .25s,opacity .8s}
 #faq details.reveal-visible:hover{transition:background-color .2s,opacity .8s,transform .8s}
 
